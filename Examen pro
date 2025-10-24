@@ -1,0 +1,58 @@
+import random
+
+def generar_palabra():
+    palabra = ""
+    for _ in range(4):
+        letra = chr(random.randint(97, 122))
+        palabra += letra
+    return palabra
+
+def crear_matriz(tamano):
+    matriz = []
+    for i in range(tamano):
+        fila = []
+        for j in range(tamano):
+            fila.append(generar_palabra())
+        matriz.append(fila)
+    return matriz
+
+def mostrar_matriz(matriz):
+    for fila in matriz:
+        for palabra in fila:
+            print(palabra, end="  ")
+        print()
+
+def contar_palabras_con_vocal(matriz):
+    if len(matriz) == 1 and len(matriz[0]) == 1:
+        palabra = matriz[0][0]
+        for letra in palabra:
+            if letra in "aeiou":
+                return 1
+        return 0
+
+    mitad = len(matriz) // 2
+
+    arriba_izq = [fila[:mitad] for fila in matriz[:mitad]]
+    arriba_der = [fila[mitad:] for fila in matriz[:mitad]]
+    abajo_izq = [fila[:mitad] for fila in matriz[mitad:]]
+    abajo_der = [fila[mitad:] for fila in matriz[mitad:]]
+
+    total = (contar_palabras_con_vocal(arriba_izq) +
+             contar_palabras_con_vocal(arriba_der) +
+             contar_palabras_con_vocal(abajo_izq) +
+             contar_palabras_con_vocal(abajo_der))
+
+    return total
+
+def main():
+    tamano = int(input("Ingrese el tamaño de la matriz : "))
+    matriz = crear_matriz(tamano)
+
+    print("\nMatriz generada:\n")
+    mostrar_matriz(matriz)
+
+    total = contar_palabras_con_vocal(matriz)
+    print("\nCantidad de palabras que tienen vocales:", total)
+
+if __name__ == "__main__":
+    main()
